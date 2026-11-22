@@ -1,11 +1,19 @@
 ### Installation
 - Install the [Julia runtime](https://julialang.org/downloads/)
-- Download this package
+- Download this package (for using the example programs)
     ``` 
     git clone https://github.com/samncorn/HelioLinC3D.jl.git
     ```
+- If you instead want to use the library routines, in your chosen julia environment
+    ```
+    ] add https://github.com/samncorn/HelioLinC3D.jl.git
+    ```
+    provides access to the `HelioLinC` package.
 
-## Basic Usage
+
+
+
+## Basic Usage for the programs/command line interfaces
 
 ### Clustering
 

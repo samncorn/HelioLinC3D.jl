@@ -3,6 +3,7 @@ module Observer
 using SPICE
 using StaticArrays
 using AstroTime
+using Printf
 
 using Downloads: download
 
@@ -20,6 +21,7 @@ end
 
 "HAS TO BE JULIAN DAYS IN TDB"
 JDTDB2ET(jd) = (jd - SPICE.j2000()) * 86400.0
+# JDTDB2ET(jd) = SPICE.str2et(@sprintf("JD %f TDB", jd))
 
 function get_observatory_position_heliocentric(jd_tdb, obs_ref)
     et = JDTDB2ET(jd_tdb)
@@ -59,7 +61,7 @@ function load_observatories(cache_path)
     for l in readlines(joinpath(cache_path, "ObsCodes.html"))[3:end-1]
         try
             observatories[l[1:3]] = SVector{3}(
-                parse(Float64, l[7:13]),
+                parse(Float64, l[5:13]),
                 parse(Float64, l[14:21]),
                 parse(Float64, l[22:30]),
             )
@@ -70,16 +72,16 @@ function load_observatories(cache_path)
     return observatories
 end
 
-function get_observer_position!(jd, cache)
-    pos = if haskey(cache, jd)
-        cache[jd]
-    else
-        _pos = SVector{3}(hl.Observer.get_observatory_position_heliocentric(jd, obs_ref)) / hl.AU2KM
-        cache[jd] = _pos
-        _pos
-    end
-    return pos
-end
+# function get_observer_position!(jd, cache)
+#     pos = if haskey(cache, jd)
+#         cache[jd]
+#     else
+#         _pos = SVector{3}(get_observatory_position_heliocentric(jd, obs_ref)) / AU2KM
+#         cache[jd] = _pos
+#         _pos
+#     end
+#     return pos
+# end
 
 # end module
 end
