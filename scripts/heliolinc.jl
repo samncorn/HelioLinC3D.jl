@@ -268,7 +268,7 @@ function (@main)(_args)
 
             # load the observer
             # cache the position for each unique time
-            obs_ref = hl.Observer.observatory_position(observatories[obscode]...)
+            obs_ref = hl.Observer.observatory_position(observatories[obscode]...)*R_earth
             obs_cache = Dict{Float64, SVector{3, Float64}}()
             for t in times
                 if haskey(obs_cache, t)

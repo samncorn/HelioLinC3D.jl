@@ -10,6 +10,7 @@ using Downloads: download
 
 
 """ takes, very sepcifically, mpc observatory code info (longitude (deg), parallax constants)
+output is units of earth radii
 """
 function observatory_position(l, c, s)
     return SVector{3}(

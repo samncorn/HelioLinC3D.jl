@@ -16,7 +16,11 @@ const J2000_JD = 2451545.0
 # Earth obliquity [deg]
 const EARTH_OBLIQUITY = 23.4392911111112
 
+# mean earth heliocentric distance
 const AU2KM = 149597870.7
+
+# earth equatorial radius
+const R_earth = 6378.170
 
 I3 = SMatrix{3, 3, Float64}([
     1.0 0.0 0.0;
