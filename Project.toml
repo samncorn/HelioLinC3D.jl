@@ -28,12 +28,10 @@ SQLite = "0aa819cd-b072-5ff4-a722-6bc24af294d9"
 StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
-dbscan = "3096924e-154f-4f74-b9f4-9a632374c66c"
 heliolinc_core = "16a1ad62-fb2e-42e9-a61f-8ebe2a9105dd"
 
 [sources]
 Kepler = {rev = "main", url = "https://github.com/samncorn/Kepler.git"}
-dbscan = {rev = "main", url = "git@github.com:samncorn/dbscan.jl.git"}
 heliolinc_core = {rev = "main", url = "git@github.com:samncorn/heliolinc3d_core.jl.git"}
 
 [compat]
@@ -61,5 +59,4 @@ SQLite = "1.6.1"
 StaticArrays = "1.9.8"
 StatsBase = "0.34.3"
 TOML = "1.0.3"
-dbscan = "0.4.0"
 heliolinc_core = "0.1.0"
