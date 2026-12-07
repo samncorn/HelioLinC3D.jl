@@ -261,14 +261,15 @@ function (@main)(_args)
                 t_ref,
                 hl.GM_sun, 
                 hl.C_au_day,
-                ), eachrow(hyp_table)))
+                ), eachrow(hyp_table))
+            )
 
             cluster_params = hlc.ClusteringParams(cluster_radius, timescale, n_threads, rms_max, min_pts, max_pts)
             orbit_bounds   = hlc.OrbitBounds(r_min, e_min, e_max, rho_min, i_min, i_max)
 
             # load the observer
             # cache the position for each unique time
-            obs_ref = hl.Observer.observatory_position(observatories[obscode]...)*R_earth
+            obs_ref = hl.Observer.observatory_position(observatories[obscode]...)*hl.R_earth
             obs_cache = Dict{Float64, SVector{3, Float64}}()
             for t in times
                 if haskey(obs_cache, t)
